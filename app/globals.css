@@ -120,7 +120,7 @@ button:focus-visible, a:focus-visible { outline: 3px solid #fff5a0; outline-offs
 .intro-watermark { position: absolute; width: min(82%, 40rem); opacity: 0.12; filter: contrast(0.65); image-rendering: pixelated; }
 .spider-drop { position: absolute; z-index: 2; top: 0; right: 0; left: 0; display: grid; justify-items: center; }
 .web-rope { width: 3px; height: clamp(11rem, 24vh, 16rem); background: linear-gradient(#fff, #b7ecff); box-shadow: 0 0 8px #b7ecff; }
-.spider-sprite { display: block; width: 120px; height: 119px; background-image: url("/assets/SpiderMan_HeadTurn.png"); background-repeat: no-repeat; background-size: auto 119px; background-position: 0 0; image-rendering: pixelated; }
+.spider-sprite { display: block; width: 84px; height: 119px; image-rendering: pixelated; }
 
 .intro-sequence__copy { position: relative; z-index: 3; width: min(91%, 43rem); margin-top: clamp(9rem, 22vh, 13rem); text-align: center; }
 .eyebrow { margin: 0 0 0.6rem; color: var(--cyan-soft); font-family: var(--font-pixel), monospace; font-size: clamp(0.5rem, 0.8vw, 0.68rem); letter-spacing: 0.05em; }

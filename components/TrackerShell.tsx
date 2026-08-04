@@ -107,6 +107,7 @@ export function TrackerShell() {
   const [state, dispatch] = useReducer(trackerReducer, initialState);
   const [command, setCommand] = useState<MapCommand>();
   const commandNonce = useRef(0);
+  const startupSoundRef = useRef<HTMLAudioElement>(null);
   const reducedMotion = useReducedMotion();
   const visibleEvents = useMemo(() => filterEvents(spideyEvents, state.filter), [state.filter]);
   const selectedEvent = spideyEvents.find((event) => event.id === state.selectedId);
@@ -127,7 +128,29 @@ export function TrackerShell() {
     };
   }, [reducedMotion, state.screen]);
 
+  useEffect(() => {
+    const startupSound = startupSoundRef.current;
+    if (!startupSound) return;
+
+    if (!state.soundOn) {
+      startupSound.pause();
+      return;
+    }
+
+    startupSound.volume = 0.4;
+    void startupSound.play().catch(() => {
+      // Browsers can block audible autoplay until the visitor interacts with the page.
+    });
+  }, [state.soundOn]);
+
   const selectEvent = useCallback((id: string) => dispatch({ type: "SELECT_EVENT", id }), []);
+  const setSound = useCallback((soundOn: boolean) => {
+    const startupSound = startupSoundRef.current;
+    if (soundOn && startupSound?.paused) {
+      startupSound.currentTime = 0;
+    }
+    dispatch({ type: "SET_SOUND", soundOn });
+  }, []);
   const setMapStatus = useCallback((message: string) => dispatch({ type: "SET_TICKER", message }), []);
   const focusEvent = (id: string) => {
     selectEvent(id);
@@ -146,6 +169,7 @@ export function TrackerShell() {
   return (
     <main className="tracker-page">
       <section className="tracker-shell" aria-label="Spidey Web Tracker">
+        <audio ref={startupSoundRef} src="/assets/spiderman-startup.mp4" preload="auto" aria-hidden="true" />
         <FrameSlices />
         <header className="tracker-shell__header">
           <PixelButton variant="orange" onClick={() => runMapCommand("global")} aria-label="Open tracker navigation">☰</PixelButton>
@@ -158,7 +182,7 @@ export function TrackerShell() {
             <motion.div key="intro" className="tracker-shell__content tracker-shell__content--intro" exit={{ opacity: 0, scale: 0.98 }}>
               <IntroSequence
                 soundOn={state.soundOn}
-                onSetSound={(soundOn) => dispatch({ type: "SET_SOUND", soundOn })}
+                onSetSound={setSound}
                 onStart={() => dispatch({ type: "START" })}
               />
             </motion.div>

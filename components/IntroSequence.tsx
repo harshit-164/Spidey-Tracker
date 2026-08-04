@@ -26,7 +26,7 @@ export function IntroSequence({ soundOn, onSetSound, onStart }: IntroSequencePro
         transition={dropTransition}
       >
         <span className="web-rope" />
-        <span className="spider-sprite" aria-hidden="true" />
+        <img className="spider-sprite" src="/assets/spiderman-intro.png" alt="" width={84} height={119} />
       </motion.div>
       <motion.div
         className="intro-sequence__copy"
