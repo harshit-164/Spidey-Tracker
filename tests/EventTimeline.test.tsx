@@ -19,9 +19,18 @@ describe("EventTimeline", () => {
       />,
     );
 
+    const eventDetailsAction = screen.getByRole("button", {
+      name: /view queens web watch: trailer signal details in new york city on aug 22/i,
+    });
+    const trailerAction = screen.getByRole("button", {
+      name: /watch queens web watch: trailer signal trailer/i,
+    });
+
+    expect(screen.getByText("WATCH").closest("button")).toBe(trailerAction);
+
     fireEvent.click(screen.getByRole("button", { name: "FEATURED" }));
-    fireEvent.click(screen.getByRole("button", { name: /queens web watch/i }));
-    fireEvent.click(screen.getByRole("button", { name: "WATCH" }));
+    fireEvent.click(eventDetailsAction);
+    fireEvent.click(trailerAction);
 
     expect(onFilter).toHaveBeenCalledWith("featured");
     expect(onSelect).toHaveBeenCalledWith("nyc-brand-new-day");
