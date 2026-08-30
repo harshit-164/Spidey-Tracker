@@ -29,6 +29,9 @@ export function EventTimeline({
   onSelect,
   onWatchTrailer,
 }: EventTimelineProps) {
+  const formatEventDate = (date: string) =>
+    new Intl.DateTimeFormat("en", { month: "short", day: "numeric" }).format(new Date(`${date}T12:00:00`));
+
   return (
     <section className="event-timeline" id="events" aria-labelledby="event-log-title">
       <div className="event-timeline__topline">
@@ -51,29 +54,42 @@ export function EventTimeline({
         </div>
       </div>
       <div className="event-timeline__list" aria-live="polite">
-        {events.map((event) => (
-          <article
-            className={`event-row ${selectedId === event.id ? "is-selected" : ""}`}
-            key={event.id}
-            id={`event-${event.id}`}
-          >
-            <button className="event-row__summary" type="button" onClick={() => onSelect(event.id)}>
-              <img src={event.image ?? "/assets/unknown.jpg"} alt="" width={52} height={52} />
-              <span>
-                <strong>{event.title}</strong>
-                <small>
-                  {event.city.toUpperCase()} · {new Intl.DateTimeFormat("en", { month: "short", day: "numeric" }).format(new Date(`${event.date}T12:00:00`))}
-                </small>
-              </span>
-              <em>{event.status}</em>
-            </button>
-            {event.trailerUrl ? (
-              <PixelButton variant="blue" onClick={() => onWatchTrailer(event.id)}>
-                WATCH
-              </PixelButton>
-            ) : null}
-          </article>
-        ))}
+        {events.map((event) => {
+          const displayDate = formatEventDate(event.date);
+
+          return (
+            <article
+              className={`event-row ${selectedId === event.id ? "is-selected" : ""}`}
+              key={event.id}
+              id={`event-${event.id}`}
+            >
+              <button
+                className="event-row__summary"
+                type="button"
+                onClick={() => onSelect(event.id)}
+                aria-label={`View ${event.title} details in ${event.city} on ${displayDate}`}
+              >
+                <img src={event.image ?? "/assets/unknown.jpg"} alt="" width={52} height={52} />
+                <span>
+                  <strong>{event.title}</strong>
+                  <small>
+                    {event.city.toUpperCase()} · {displayDate}
+                  </small>
+                </span>
+                <em>{event.status}</em>
+              </button>
+              {event.trailerUrl ? (
+                <PixelButton
+                  variant="blue"
+                  onClick={() => onWatchTrailer(event.id)}
+                  aria-label={`Watch ${event.title} trailer`}
+                >
+                  WATCH
+                </PixelButton>
+              ) : null}
+            </article>
+          );
+        })}
         {events.length === 0 ? <p className="empty-log">NO SIGNALS MATCH THIS FILTER.</p> : null}
       </div>
     </section>
